@@ -1,0 +1,42 @@
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+
+const categories = [
+	{ name: "Handwork Art", image: "/categories/handwork.jpg" },
+	{ name: "Men (Kurta & Shirts)", image: "/categories/men.jpg" },
+	{ name: "Women", image: "/categories/women.jpg" },
+	{ name: "Canvas Paints", image: "/categories/canvas.jpg" },
+	{ name: "Mini Canvas", image: "/categories/mini-canvas.jpg" },
+	// Add more as needed
+];
+
+const fallbackImage = "/public/pexels-dhanno-20702674.jpg";
+
+const CategoriesSection = () => {
+	return (
+		<section className="px-6 md:px-24 py-12">
+			<h2 className="text-2xl font-bold mb-6">Shop by Categories</h2>
+			<div className="flex space-x-12 overflow-x-auto scrollbar-hide">
+				{categories.map((cat, idx) => (
+					<CategoryCard key={idx} name={cat.name} image={cat.image} />
+				))}
+			</div>
+		</section>
+	);
+};
+
+const CategoryCard = ({ name, image }: { name: string; image: string }) => {
+	const [imgSrc, setImgSrc] = useState(image);
+
+	return (
+		<div className="flex-shrink-0 w-40 md:w-48 text-center cursor-pointer group">
+			<div className="relative w-full h-40 md:h-48 rounded-lg overflow-hidden bg-white shadow-md group-hover:scale-105 transition-transform">
+				<Image src={imgSrc} alt={name} fill className="object-cover" onError={() => setImgSrc(fallbackImage)} />
+			</div>
+			<p className="mt-3 text-sm md:text-base font-medium text-gray-700 group-hover:text-black transition">{name}</p>
+		</div>
+	);
+};
+
+export default CategoriesSection;
