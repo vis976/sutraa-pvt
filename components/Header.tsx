@@ -2,26 +2,37 @@
 
 import { usePathname } from "next/navigation";
 import Modal from "./Modal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { url } from "inspector";
 
 const Header = () => {
 	const [showModal, setShowModal] = useState(false);
 	const [menuOpen, setMenuOpen] = useState(false);
+	const [scrolled, setScrolled] = useState(false);
 	const pathname = usePathname();
 
 	const navItems = [
 		{ label: "Home", path: "/" },
-		{ label: "About", path: "/about" },
-		{ label: "Contact", path: "/contact" },
+		{ label: "About Us", path: "/about" },
+		{ label: "Contact Us", path: "/contact" },
 	];
+
+	useEffect(() => {
+		const handleScroll = () => {
+			setScrolled(window.scrollY > 10);
+		};
+
+		window.addEventListener("scroll", handleScroll);
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, []);
 
 	return (
 		<>
-			<header className="px-6 md:px-24 py-3 bg-[#a5dbe2] flex justify-between items-center relative">
+			<header className={`px-6 md:px-24 py-3 flex justify-between items-center transition-all duration-300 ${scrolled ? "bg-white shadow-md backdrop-blur-md" : "bg-transparent"}`}>
 				<div className="flex items-center">
-					<Image src="https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/oie_qQQPkgdfkzWC.png" alt="Logo" width={140} height={60} />
+					<Image src="https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/finalpng.png" alt="Logo" width={160} height={80} />
 				</div>
 
 				{/* Desktop Nav */}
@@ -48,11 +59,7 @@ const Header = () => {
 				<div className="md:hidden">
 					<button onClick={() => setMenuOpen(!menuOpen)} className="focus:outline-none">
 						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="black" className="w-8 h-8">
-							{menuOpen ? (
-								<path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-							) : (
-								<path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-							)}
+							{!menuOpen && <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />}
 						</svg>
 					</button>
 				</div>
@@ -80,9 +87,26 @@ const Header = () => {
 					</button>
 				</div>
 
-				{/* Mobile Nav Menu */}
-				{menuOpen && (
-					<div className="absolute top-full left-0 w-full bg-[#a5dbe2] z-10 flex flex-col items-start px-6 py-4 space-y-4 md:hidden">
+				{/* Mobile Nav Menu - Always present but translated off-screen when closed */}
+				<div className={`fixed top-0 right-0 h-full w-3/4 max-w-sm z-40 transform transition-transform duration-300 ease-in-out md:hidden ${menuOpen ? "translate-x-0" : "translate-x-full"}`}>
+					{/* Background Image Layer with reduced opacity */}
+					<div
+						className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-50 z-0"
+						style={{
+							backgroundImage: `url("https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/WhatsApp%20Image%202025-04-05%20at%2014.24.49.jpeg")`,
+						}}
+					/>
+
+					{/* Foreground content */}
+					<div className="relative z-10 flex flex-col items-start bg-white/80 px-6 py-6 space-y-4 h-full">
+						{/* Close button */}
+						<button className="self-end mb-4" onClick={() => setMenuOpen(false)}>
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="black" className="w-6 h-6">
+								<path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+							</svg>
+						</button>
+
+						{/* Nav links */}
 						{navItems.map(({ label, path }) => {
 							const isActive = pathname === path;
 							return (
@@ -91,20 +115,27 @@ const Header = () => {
 								</Link>
 							);
 						})}
+
 						<hr className="w-full border-t border-black" />
-						<div className="w-full flex justify-between items-center pt-2">
-							<button
-								className="px-6 py-2 border-2 cursor-pointer border-black hover:bg-black hover:text-white transition-all duration-300 w-full"
-								onClick={() => {
-									setMenuOpen(false);
-									setShowModal(true);
-								}}
-							>
-								LOGIN
-							</button>
-						</div>
+
+						{/* Login button */}
+						<button
+							className="mt-4 px-6 py-2 border-2 cursor-pointer border-black hover:bg-black hover:text-white transition-all duration-300 w-full"
+							onClick={() => {
+								setMenuOpen(false);
+								setShowModal(true);
+							}}
+						>
+							LOGIN
+						</button>
 					</div>
-				)}
+				</div>
+
+				{/* Overlay for mobile menu - Always present but opacity-0 when menu is closed */}
+				<div
+					className={`fixed inset-0 bg-black/40 z-30 md:hidden transition-opacity duration-300 ${menuOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+					onClick={() => setMenuOpen(false)}
+				/>
 			</header>
 
 			<Modal isOpen={showModal} onClose={() => setShowModal(false)} />

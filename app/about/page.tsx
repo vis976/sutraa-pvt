@@ -2,7 +2,7 @@
 
 export default function AboutPage() {
 	return (
-		<section className="min-h-screen px-8 md:px-24 py-16 bg-white text-black">
+		<section className="min-h-screen px-8 md:px-24 py-16 text-black">
 			<div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
 				<div className="space-y-6">
 					<h1 className="text-4xl font-bold">About Us</h1>

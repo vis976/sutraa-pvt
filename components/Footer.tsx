@@ -1,12 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 const Footer = () => {
 	const currentYear = new Date().getFullYear();
 	return (
-		<footer className="bg-[#357881] text-white px-8 md:px-24 py-12">
+		<footer className=" text-white px-8 md:px-24 py-12">
 			<div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 text-sm">
+				<div>
+					<Image src="https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/finalpng.png" alt="Logo" width={200} height={120} />
+				</div>
+
 				<div>
 					<h2 className="text-lg font-bold mb-4">MyShop</h2>
 					<p className="text-gray-400">Crafting premium, sustainable clothing for everyone. Stay stylish, stay conscious.</p>
@@ -52,14 +57,6 @@ const Footer = () => {
 							</Link>
 						</li>
 					</ul>
-				</div>
-
-				<div>
-					<h3 className="font-semibold mb-3">Stay Connected</h3>
-					<form className="flex flex-col space-y-2">
-						<input type="email" placeholder="Your email" className="px-4 py-2 rounded bg-white text-black text-sm focus:outline-none" />
-						<button className="bg-white text-black px-4 py-2 rounded hover:bg-gray-200 transition text-sm">Subscribe</button>
-					</form>
 				</div>
 			</div>
 
