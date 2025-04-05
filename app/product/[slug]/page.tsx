@@ -1,10 +1,13 @@
-import { notFound } from "next/navigation";
+"use client";
+
+import { useParams, notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { dummyProducts } from "@/constants";
 
-const ProductPage = ({ params }: { params: { slug: string } }) => {
-	const product = dummyProducts.find((p) => p.slug === params.slug);
+const ProductPage = () => {
+	const { slug } = useParams();
+	const product = dummyProducts.find((p) => p.slug === slug);
 
 	if (!product) return notFound();
 
@@ -34,7 +37,7 @@ const ProductPage = ({ params }: { params: { slug: string } }) => {
 					{/* Description */}
 					<p className="text-gray-600 leading-relaxed">{product.description}</p>
 
-					{/* Additional Info (dummy placeholders) */}
+					{/* Additional Info */}
 					<div className="text-sm text-gray-500 space-y-1">
 						<p>• Free shipping over ₹999</p>
 						<p>• Dispatches in 1-2 days</p>
@@ -44,7 +47,6 @@ const ProductPage = ({ params }: { params: { slug: string } }) => {
 					{/* Action Buttons */}
 					<div className="flex space-x-4 mt-6">
 						<button className="px-24 py-3 cursor-pointer bg-black text-white rounded-md hover:bg-gray-800 transition duration-200">Add to Cart</button>
-						{/* <button className="px-6 py-3 border border-gray-300 rounded-xl hover:bg-gray-100 transition duration-200">Add to Wishlist</button> */}
 					</div>
 
 					{/* Back Link */}
@@ -53,9 +55,6 @@ const ProductPage = ({ params }: { params: { slug: string } }) => {
 					</Link>
 				</div>
 			</div>
-
-			{/* Related Products (optional) */}
-			{/* <RelatedProducts category={product.category} currentSlug={product.slug} /> */}
 		</section>
 	);
 };

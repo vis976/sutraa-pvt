@@ -9,7 +9,6 @@ const categories = [
 	{ name: "Women", image: "/categories/women.jpg" },
 	{ name: "Canvas Paints", image: "/categories/canvas.jpg" },
 	{ name: "Mini Canvas", image: "/categories/mini-canvas.jpg" },
-	// Add more as needed
 ];
 
 const fallbackImage = "/pexels-dhanno-20702674.jpg";
@@ -43,25 +42,3 @@ const CategoryCard = ({ name, image }: { name: string; image: string }) => {
 };
 
 export default CategoriesSection;
-
-// app/category/[slug]/page.tsx
-import { notFound } from "next/navigation";
-
-const CategoryPage = ({ params }: { params: { slug: string } }) => {
-	const { slug } = params;
-
-	// Optional: map slug to actual data
-	const title = decodeURIComponent(slug.replace(/-/g, " "));
-
-	// You can fetch category items here using the slug
-
-	return (
-		<div className="px-6 md:px-24 py-12">
-			<h1 className="text-3xl font-bold mb-6 capitalize">{title}</h1>
-			{/* Replace below with actual category items */}
-			<p className="text-gray-600">
-				Showing items for: <strong>{title}</strong>
-			</p>
-		</div>
-	);
-};

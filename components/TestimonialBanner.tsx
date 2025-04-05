@@ -40,15 +40,7 @@ const testimonials = [
 const fallbackImage = "/pexels-dhanno-20702674.jpg";
 
 const TestimonialCards = () => {
-	const [imageSrcs, setImageSrcs] = useState(testimonials.map((t) => t.image));
-
-	const handleImageError = (idx: number) => {
-		setImageSrcs((prev) => {
-			const copy = [...prev];
-			copy[idx] = fallbackImage;
-			return copy;
-		});
-	};
+	const [imageSrcs] = useState(testimonials.map((t) => t.image));
 
 	const renderStars = (count: number) => {
 		return Array.from({ length: 5 }, (_, i) => <Star key={i} size={16} className={i < count ? "text-yellow-500" : "text-gray-300"} fill={i < count ? "currentColor" : "none"} />);
@@ -71,7 +63,7 @@ export default TestimonialCards;
 
 import ImageModal from "./ImageModal";
 
-const TestimonialCard = ({ name, image, review, rating, renderStars }: { name: string; image: string; review: string; rating: number; renderStars: any }) => {
+const TestimonialCard = ({ name, image, review, rating, renderStars }: { name: string; image: string; review: string; rating: number; renderStars: (rating: number) => React.ReactNode }) => {
 	const [showModal, setShowModal] = useState(false);
 	const [imgSrc, setImgSrc] = useState(image);
 
