@@ -1,17 +1,18 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 const categories = [
 	{ name: "Handwork Art", image: "/categories/handwork.jpg" },
-	{ name: "Men (Kurta & Shirts)", image: "/categories/men.jpg" },
+	{ name: "Men Kurta & Shirts", image: "/categories/men.jpg" },
 	{ name: "Women", image: "/categories/women.jpg" },
 	{ name: "Canvas Paints", image: "/categories/canvas.jpg" },
 	{ name: "Mini Canvas", image: "/categories/mini-canvas.jpg" },
 	// Add more as needed
 ];
 
-const fallbackImage = "/public/pexels-dhanno-20702674.jpg";
+const fallbackImage = "/pexels-dhanno-20702674.jpg";
 
 const CategoriesSection = () => {
 	return (
@@ -19,7 +20,9 @@ const CategoriesSection = () => {
 			<h2 className="text-2xl font-bold mb-6">Shop by Categories</h2>
 			<div className="flex space-x-12 overflow-x-auto scrollbar-hide">
 				{categories.map((cat, idx) => (
-					<CategoryCard key={idx} name={cat.name} image={cat.image} />
+					<Link key={idx} href={`/category/${encodeURIComponent(cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}>
+						<CategoryCard name={cat.name} image={cat.image} />
+					</Link>
 				))}
 			</div>
 		</section>
@@ -30,7 +33,7 @@ const CategoryCard = ({ name, image }: { name: string; image: string }) => {
 	const [imgSrc, setImgSrc] = useState(image);
 
 	return (
-		<div className="flex-shrink-0 w-40 md:w-48 text-center cursor-pointer group">
+		<div className="flex-shrink-0 w-40 md:w-48 text-center cursor-pointer group" onClick={() => console.log("Category clicked")}>
 			<div className="relative w-full h-40 md:h-48 rounded-lg overflow-hidden bg-white shadow-md group-hover:scale-105 transition-transform">
 				<Image src={imgSrc} alt={name} fill className="object-cover" onError={() => setImgSrc(fallbackImage)} />
 			</div>
@@ -40,3 +43,25 @@ const CategoryCard = ({ name, image }: { name: string; image: string }) => {
 };
 
 export default CategoriesSection;
+
+// app/category/[slug]/page.tsx
+import { notFound } from "next/navigation";
+
+const CategoryPage = ({ params }: { params: { slug: string } }) => {
+	const { slug } = params;
+
+	// Optional: map slug to actual data
+	const title = decodeURIComponent(slug.replace(/-/g, " "));
+
+	// You can fetch category items here using the slug
+
+	return (
+		<div className="px-6 md:px-24 py-12">
+			<h1 className="text-3xl font-bold mb-6 capitalize">{title}</h1>
+			{/* Replace below with actual category items */}
+			<p className="text-gray-600">
+				Showing items for: <strong>{title}</strong>
+			</p>
+		</div>
+	);
+};
