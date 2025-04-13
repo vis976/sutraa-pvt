@@ -4,11 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 
 const categories = [
-	{ name: "Handwork Art", image: "/categories/handwork.jpg" },
-	{ name: "Men Kurta & Shirts", image: "/categories/men.jpg" },
-	{ name: "Women", image: "/categories/women.jpg" },
-	{ name: "Canvas Paints", image: "/categories/canvas.jpg" },
-	{ name: "Mini Canvas", image: "/categories/mini-canvas.jpg" },
+	{ name: "Handwork Art", image: "https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/pexels-allanglezg-31505799.jpg" },
+	{
+		name: "Men Kurta & Shirts",
+		image: "https://firebasestorage.googleapis.com/v0/b/my-shop-cloth.appspot.com/o/products%2Fc3d920d8-2fe9-415e-ac38-3088235a49fe%2FWhatsApp%20Image%202025-04-13%20at%2015.08.53.jpeg?alt=media&token=aa8102b6-2070-4d03-93b0-d900241dffda",
+	},
+	{ name: "Women", image: "https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/pexels-mk-1182794846-22064214.jpg" },
+	{ name: "Canvas Paints", image: "https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/pexels-roman-odintsov-8189153.jpg" },
+	{ name: "Mini Canvas", image: "https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/pexels-alikiso-26274828.jpg" },
 ];
 
 const fallbackImage = "/pexels-dhanno-20702674.jpg";
