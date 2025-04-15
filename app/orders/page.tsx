@@ -22,9 +22,11 @@ type Order = {
 	address: string;
 	city: string;
 	state: string;
+	description?: string;
 	zip: string;
 	userId: string;
 	status: string;
+	type?: string;
 	createdAt: Timestamp;
 	items: OrderItem[];
 };
@@ -74,6 +76,8 @@ const Orders = () => {
 		return <div className="p-6">No orders found.</div>;
 	}
 
+	console.log({ orders });
+
 	return (
 		<div className="max-w-4xl mx-auto px-6 py-12">
 			<h1 className="text-3xl font-bold mb-6">Your Orders</h1>
@@ -90,18 +94,18 @@ const Orders = () => {
 						</div>
 
 						<p className="font-semibold mb-2">Shipping to: {order.name}</p>
+						<p className="text-sm">{order.description && `Description: ${order.description}`}</p>
 						<p className="text-sm mb-4">
 							{order.address}, {order.city}, {order.state} - {order.zip}
 						</p>
-
 						<div className="space-y-2">
 							{order.items?.map((item, idx) => (
 								<div key={idx} className="flex items-center gap-4">
-									<Image src={item.image} alt={item.name} className="w-16 h-16 object-cover rounded" />
+									<Image src={item.image} alt={item.name} width={64} height={64} className="w-16 h-16 object-cover rounded" />
 									<div>
 										<p className="font-medium">{item.name}</p>
 										<p className="text-sm text-gray-600">
-											Qty: {item.quantity} × ₹{item.price}
+											Qty: {item.quantity} {order?.type == "custom" ? "Price: To Be Decided" : `₹${item.price}`}
 										</p>
 									</div>
 								</div>

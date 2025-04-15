@@ -12,6 +12,11 @@ const categories = [
 	{ name: "Women", image: "https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/pexels-mk-1182794846-22064214.jpg" },
 	{ name: "Canvas Paints", image: "https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/pexels-roman-odintsov-8189153.jpg" },
 	{ name: "Mini Canvas", image: "https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/pexels-alikiso-26274828.jpg" },
+	{
+		name: "Custom Order",
+		image: "https://storage.googleapis.com/my-shop-cloth.appspot.com/logos/pexels-karolina-grabowska-7283266.jpg",
+		link: "/category/custom-order",
+	},
 ];
 
 const fallbackImage = "/pexels-dhanno-20702674.jpg";
@@ -22,7 +27,7 @@ const CategoriesSection = () => {
 			<h2 className="text-2xl font-bold mb-6">Shop by Categories</h2>
 			<div className="flex space-x-12 overflow-x-auto scrollbar-hide">
 				{categories.map((cat, idx) => (
-					<Link key={idx} href={`/category/${encodeURIComponent(cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}>
+					<Link key={idx} href={cat.link || `/category/${encodeURIComponent(cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}>
 						<CategoryCard name={cat.name} image={cat.image} />
 					</Link>
 				))}
